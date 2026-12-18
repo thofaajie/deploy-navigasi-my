@@ -13,12 +13,12 @@
     return true;
   }
   function sync() { document.documentElement.classList.toggle("nv-pub", pub()); }
-  function deny() {
+  function deny(role) {
     if (!pub()) return false;
     var t = document.getElementById("nv-pub-msg");
     if (!t) { t = document.createElement("div"); t.id = "nv-pub-msg"; t.className = "nvx"; t.setAttribute("role", "status"); document.body.appendChild(t); }
-    t.innerHTML = 'Modul ini tersedia untuk akun Periset ke atas. <a href="#/masuk">Masuk</a>';
-    t.hidden = false; clearTimeout(deny.t); deny.t = setTimeout(function () { t.hidden = true; }, 4500);
+    t.innerHTML = 'Akses terbatas: modul ini memerlukan peran ' + (role || "Periset atau lebih tinggi") + '. <a href="#/masuk">Masuk</a>';
+    t.hidden = false; clearTimeout(deny.t); deny.t = setTimeout(function () { t.hidden = true; }, 2500);
     return true;
   }
   function wrap(name, keys) {
@@ -26,14 +26,11 @@
     keys.forEach(function (k) { var f = o[k]; if (typeof f === "function") o[k] = function () { return deny() ? undefined : f.apply(this, arguments); }; });
     o.__nvGate = 1;
   }
-  function tick() { sync(); wrap("NVP", ["open"]); wrap("NVKR", ["open"]); wrap("NVE", ["open"]); wrap("NVK", ["komoditas", "ki"]); }
+  function tick() { sync(); wrap("NVP", ["open"]); wrap("NVKR", ["open"]); wrap("NVE", ["open"]); wrap("NVK", ["komoditas", "ki"]);
+    var A = window.NVA; if (A && !A.__nvGate) { var ao = A.open; A.open = function (tab) { return tab === "validasi" && deny() ? undefined : ao.apply(this, arguments); }; A.__nvGate = 1; } }
   window.__nvPubDeny = deny;
   tick(); setInterval(tick, 600); addEventListener("storage", sync);
 })();</script><style id="nv-pub-css">
-html.nv-pub .nvx-dock button[data-k]:not([data-k="tentang"]):not([data-k="prsimb"]):not([data-k="man"]):not([data-k="contact"]):not([data-k="top"]),
-html.nv-pub .nvx-dock .sep,
-html.nv-pub .nvx-side-link:not([data-k="tentang"]):not([data-k="prsimb"]):not([data-k="man"]):not([data-k="contact"]),
-html.nv-pub .nvx-side-h[data-g]:not([data-g="0"]) { display: none !important; }
 #nv-pub-msg { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 2147483000; background: #0a1a2a; color: #fff; padding: 10px 16px; border-radius: 8px; font: 14px/1.4 system-ui, sans-serif; box-shadow: 0 10px 30px -10px rgba(0,0,0,.5); }
 #nv-pub-msg a { color: #7fe0d0; text-decoration: underline; margin-left: 6px; }
 #nv-pub-msg[hidden] { display: none; }
@@ -8452,7 +8449,7 @@ function admTransform(ds, hdr, body, map, opt) {
   return {rows, err};
 }
 function pembaruan(ds) {
-  if (window.__nvPubDeny && window.__nvPubDeny()) return;
+  if (window.__nvPubDeny && window.__nvPubDeny("Admin atau Kurator")) return;
   shell("Pembaruan Data", "Unggah berkas resmi terbaru (CSV, TSV, XLSX, JSON) untuk memperbarui data eksternal NAVIGASI", [["unggah", "Unggah & validasi", ICON.up], ["riwayat", "Data terpasang", ICON.db], ["panduan", "Panduan & format", ICON.help]], (k, b) => {
     const w = document.createElement("div"); w.className = "nvx-dbwrap nva"; b.appendChild(w);
     if (k === "unggah") admUnggah(w, ds); else if (k === "riwayat") admRiwayat(w); else admPanduan(w);
