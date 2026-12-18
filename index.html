@@ -30,9 +30,9 @@
   window.__nvPubDeny = deny;
   tick(); setInterval(tick, 600); addEventListener("storage", sync);
 })();</script><style id="nv-pub-css">
-html.nv-pub .nvx-dock button[data-k]:not([data-k="tentang"]):not([data-k="prsimb"]):not([data-k="man"]):not([data-k="top"]),
+html.nv-pub .nvx-dock button[data-k]:not([data-k="tentang"]):not([data-k="prsimb"]):not([data-k="man"]):not([data-k="contact"]):not([data-k="top"]),
 html.nv-pub .nvx-dock .sep,
-html.nv-pub .nvx-side-link:not([data-k="tentang"]):not([data-k="prsimb"]):not([data-k="man"]),
+html.nv-pub .nvx-side-link:not([data-k="tentang"]):not([data-k="prsimb"]):not([data-k="man"]):not([data-k="contact"]),
 html.nv-pub .nvx-side-h[data-g]:not([data-g="0"]) { display: none !important; }
 #nv-pub-msg { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 2147483000; background: #0a1a2a; color: #fff; padding: 10px 16px; border-radius: 8px; font: 14px/1.4 system-ui, sans-serif; box-shadow: 0 10px 30px -10px rgba(0,0,0,.5); }
 #nv-pub-msg a { color: #7fe0d0; text-decoration: underline; margin-left: 6px; }
@@ -7739,7 +7739,6 @@ const PAGES = {
 function infoPage(key) { const [t, html] = PAGES[key]; shell("NAVIGASI", "Informasi", null, (k, b) => { b.innerHTML = `<div class="nvx-page nvx-card"><div style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#1f7a55;text-transform:uppercase">NAVIGASI · PRSIMB–BRIN</div><h1>${t}</h1>${html}<div class="nvx-acts"><button class="nvx-btn" type="button" data-b1>Kembali</button><button class="nvx-btn gh" type="button" data-b2>Ke halaman Masuk</button></div></div>`; b.querySelector("[data-b1]").onclick = closeAll; b.querySelector("[data-b2]").onclick = () => go("#/masuk"); }); try { infoEnhance(key); } catch (e) { console.error(e); } }
 /* Hubungi Kami + Jejaring Mitra (PRXMAP) */
 function hubungi(tab) {
-  if (window.__nvPubDeny && window.__nvPubDeny()) return;
   shell("Hubungi Kami — PRSIMB · BRIN", "Kontak, lokasi Google Maps, formulir pertanyaan, dan peta jejaring kolaborasi", [["kontak", "Hubungi Kami", ICON.mail], ["jejaring", "Jejaring Mitra", ICON.globe]], (k, b) => {
     const w = document.createElement("div"); w.className = "nvx-page nvx-wide"; b.appendChild(w);
     w.innerHTML = `<div style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#1f7a55;text-transform:uppercase">NAVIGASI · PRSIMB–BRIN</div><h1>${k === "kontak" ? "Hubungi Kami" : "Peta Jejaring Kolaborasi PRSIMB"}</h1><p>${k === "kontak" ? "Konsultasi kemitraan, layanan riset, dan lisensi inovasi. Klik ikon untuk menyalin, membuka Google Maps, atau menyusun email." : "97 mitra formal PRSIMB (termasuk masa PRSPBPDH) di 12 negara dan 5 kawasan; 51 di antaranya bersumber publikasi web. Klik kawasan, titik mitra, atau nama mitra untuk menyorot alur kolaborasi; ubah peta dasar atau perbesar ke layar penuh."}</p><div data-w style="margin-top:14px"></div>`;
